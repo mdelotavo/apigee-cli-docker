@@ -2,42 +2,20 @@
 
 **Please note that this project was created as a temporary experiment and is no longer actively maintained.**
 
-This repository contains a Dockerfile to create a lightweight Docker image with apigeecli, a command-line interface for managing Apigee Edge entities.
+This image runs [apigeecli 0.57.0](https://pypi.org/project/apigeecli/0.57.0/)
+on Python 3.13 Alpine. Git is included for plugin management and GnuPG for
+encrypted key value maps.
 
-## Features
+## Build and run locally
 
-The following dependencies are installed in the Docker image:
-
-- Based on python:3-alpine for a small image footprint
-- Utilizes multi-stage builds to optimize layers and reduce image size
-- Installs apigeecli version >=0.51.1
-
-## Usage
-
-To pull the Docker image from Docker Hub, run the following command:
-
-```bash
-docker pull darumatic/apigee:latest
+```sh
+docker build -t apigee:0.57.0 .
+docker run --rm apigee:0.57.0 apigee --version
+docker run --rm apigee:0.57.0 apigee apis list --help
 ```
 
-To use the Docker image and run apigeecli commands, you can use the following command:
-
-```bash
-docker run --rm -it darumatic/apigee apigee <command> [options]
-```
-
-Replace with the appropriate apigeecli command and [options] with any relevant options for the command.
-
-## Example
-
-To list all the API proxies in your organization:
-
-```bash
-# docker run --rm -it apigee apigee apis list -u <your-username> -p <your-password> -o <your-organization>
-docker run --rm -it darumatic/apigee apigee apis list -h
-```
-
-Replace with your Apigee Edge account credentials and organization name.
+Running the image without arguments displays the CLI help. For an
+interactive shell, use `docker run --rm -it apigee:0.57.0 /bin/sh`.
 
 ## Maintainer
 This Dockerfile is maintained by Matthew Delotavo:
